@@ -4,13 +4,7 @@ Official PyTorch implementation of **CL-RFNet: A Contrastive Closed-Loop
 Framework for Multimodal Image Registration and Fusion via High-Frequency
 Prompting**.
 
-CL-RFNet contains a forward registration-to-fusion path and a backward
-contrastive-feedback path. The registration branch combines geometric position
-embedding (GPE), geometric self/cross attention, SoftBBS correspondence and a
-progressive coarse-to-fine decoder with residual registration attention blocks
-(RRAB). The fusion branch contains a Modality Balancer, Feature Aggregation
-Core, High-Frequency Injector (HFInjector), and a refinement multi-branch
-decoder.
+If you have any questions, please contact us at aquariusliuu@stu.ynu.edu.cn.
 
 ## Repository structure
 
