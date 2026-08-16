@@ -36,31 +36,23 @@ Use them for inference with:
 
 ```powershell
 python Test\test_reg_co_fusion.py `
-  --ir D:\datasets\M3FD\Test\ir `
-  --it D:\datasets\M3FD\Test\vi `
-  --vi D:\datasets\M3FD\Test\vi_warp `
+  --ir path\to\infrared `
+  --it path\to\ground_truth_visible `
+  --vi path\to\warped_visible `
   --ckpt-reg Pretrain\clrfnet_registration.pth `
   --ckpt-fuse Pretrain\clrfnet_fusion.pth `
   --output outputs\test
 ```
 
-## Data layout
+## Input paths
 
-```text
-data/M3FD/
-|-- Train/
-|   |-- ir/
-|   |-- vi/
-|   `-- vi_warp/
-`-- Test/
-    |-- ir/
-    |-- vi/
-    `-- vi_warp/
-```
+All image directories are supplied by the user:
 
-Training data paths must be supplied with `--ir`, `--it`, and `--vi`.
-Here, `--it` denotes the aligned visible target and `--vi` denotes the deformed
-moving image (`vi_warp`).
+- `--ir`: infrared image directory.
+- `--it`: ground-truth visible image directory aligned with the infrared images.
+- `--vi`: warped visible image directory to be registered.
+
+Images in the three directories must use matching file names.
 
 ## Installation
 
@@ -72,9 +64,9 @@ pip install -r requirements.txt
 
 ```powershell
 python Test\test_reg_co_fusion.py `
-  --ir D:\datasets\M3FD\Test\ir `
-  --it D:\datasets\M3FD\Test\vi `
-  --vi D:\datasets\M3FD\Test\vi_warp `
+  --ir path\to\infrared `
+  --it path\to\ground_truth_visible `
+  --vi path\to\warped_visible `
   --ckpt-reg Pretrain\clrfnet_registration.pth `
   --ckpt-fuse Pretrain\clrfnet_fusion.pth `
   --output outputs\test
@@ -90,7 +82,7 @@ directory against its aligned reference directory with:
 ```powershell
 python Evaluation\metrics.py `
   --registered outputs\test\registered `
-  --reference data\M3FD\Test\vi `
+  --reference path\to\ground_truth_visible `
   --output outputs\test\registration_metrics.csv
 ```
 
@@ -101,8 +93,8 @@ Gaussian sigma 16; `middle` and `light` use 24 and 32):
 
 ```powershell
 python data\generate_affine_deform_data.py `
-  --visible data\M3FD\Train\vi `
-  --output data\M3FD\Train\vi_warp `
+  --visible path\to\ground_truth_visible `
+  --output path\to\warped_visible `
   --level heavy
 ```
 
@@ -111,7 +103,7 @@ Restore color to fused luminance images from the visible-image chrominance:
 ```powershell
 python data\fuse_Ycbcr_rgb.py `
   --fused-y outputs\test\fused `
-  --visible data\M3FD\Test\vi `
+  --visible path\to\ground_truth_visible `
   --output outputs\test\fused_rgb
 ```
 
@@ -119,9 +111,9 @@ python data\fuse_Ycbcr_rgb.py `
 
 ```powershell
 python Train\train_reg_co_fusion_sa.py `
-  --ir D:\datasets\M3FD\Train\ir `
-  --it D:\datasets\M3FD\Train\vi `
-  --vi D:\datasets\M3FD\Train\vi_warp
+  --ir path\to\infrared `
+  --it path\to\ground_truth_visible `
+  --vi path\to\warped_visible
 ```
 
 Training writes model-only checkpoints to `outputs/train`; optimizer states are
