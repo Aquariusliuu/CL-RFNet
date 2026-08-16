@@ -16,6 +16,24 @@ If you have any questions, please contact us at aquariusliuu@stu.ynu.edu.cn.
 - `dataloader/`: paired image loading and negative deformation generation.
 - `data/`: offline deformation generation and YCbCr-to-RGB utilities.
 - `Evaluation/metrics.py`: registration metrics used in the paper.
+- `Pretrain/`: pretrained registration and fusion weights on M3FD.
+
+## Pretrained models
+
+The M3FD pretrained weights are included in this repository:
+
+```text
+Pretrain/reg_0400.pth
+Pretrain/fus_0400.pth
+```
+
+Use them for inference with:
+
+```powershell
+python Test\test_reg_co_fusion.py `
+  --ckpt-reg Pretrain\reg_0400.pth `
+  --ckpt-fuse Pretrain\fus_0400.pth
+```
 
 ## Data layout
 
