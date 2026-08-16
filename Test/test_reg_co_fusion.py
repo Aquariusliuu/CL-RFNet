@@ -27,34 +27,32 @@ def parse_args():
     parser.add_argument(
         "--it",
         type=Path,
-        default=PROJECT_ROOT / "data" / "M3FD" / "Test" / "vi",
+        required=True,
         help="Aligned moving-image target directory",
     )
     parser.add_argument(
         "--vi",
         type=Path,
-        default=PROJECT_ROOT / "data" / "M3FD" / "Test" / "vi_warp",
+        required=True,
         help="Deformed moving visible image directory (I_m)",
     )
     parser.add_argument(
         "--ir",
         type=Path,
-        default=PROJECT_ROOT / "data" / "M3FD" / "Test" / "ir",
+        required=True,
         help="Fixed infrared image directory (I_f)",
     )
     parser.add_argument(
         "--ckpt-reg",
         type=Path,
-        default=PROJECT_ROOT / "checkpoints" / "clrfnet_registration.pth",
+        required=True,
     )
     parser.add_argument(
         "--ckpt-fuse",
         type=Path,
-        default=PROJECT_ROOT / "checkpoints" / "clrfnet_fusion.pth",
+        required=True,
     )
-    parser.add_argument(
-        "--output", type=Path, default=PROJECT_ROOT / "outputs" / "test"
-    )
+    parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--num-workers", type=int, default=0)
     return parser.parse_args()

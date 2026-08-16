@@ -4,8 +4,13 @@ Official PyTorch implementation of **CL-RFNet: A Contrastive Closed-Loop
 Framework for Multimodal Image Registration and Fusion via High-Frequency
 Prompting**.
 
-If you have any questions, please contact us at aquariusliuu@stu.ynu.edu.cn.
-
+CL-RFNet contains a forward registration-to-fusion path and a backward
+contrastive-feedback path. The registration branch combines geometric position
+embedding (GPE), geometric self/cross attention, SoftBBS correspondence and a
+progressive coarse-to-fine decoder with residual registration attention blocks
+(RRAB). The fusion branch contains a Modality Balancer, Feature Aggregation
+Core, High-Frequency Injector (HFInjector), and a refinement multi-branch
+decoder.
 
 ## Repository structure
 
@@ -23,16 +28,20 @@ If you have any questions, please contact us at aquariusliuu@stu.ynu.edu.cn.
 The M3FD pretrained weights are included in this repository:
 
 ```text
-Pretrain/reg_0400.pth
-Pretrain/fus_0400.pth
+Pretrain/clrfnet_registration.pth
+Pretrain/clrfnet_fusion.pth
 ```
 
 Use them for inference with:
 
 ```powershell
 python Test\test_reg_co_fusion.py `
-  --ckpt-reg Pretrain\reg_0400.pth `
-  --ckpt-fuse Pretrain\fus_0400.pth
+  --ir D:\datasets\M3FD\Test\ir `
+  --it D:\datasets\M3FD\Test\vi `
+  --vi D:\datasets\M3FD\Test\vi_warp `
+  --ckpt-reg Pretrain\clrfnet_registration.pth `
+  --ckpt-fuse Pretrain\clrfnet_fusion.pth `
+  --output outputs\test
 ```
 
 ## Data layout
@@ -62,7 +71,13 @@ pip install -r requirements.txt
 ## Test
 
 ```powershell
-python Test\test_reg_co_fusion.py
+python Test\test_reg_co_fusion.py `
+  --ir D:\datasets\M3FD\Test\ir `
+  --it D:\datasets\M3FD\Test\vi `
+  --vi D:\datasets\M3FD\Test\vi_warp `
+  --ckpt-reg Pretrain\clrfnet_registration.pth `
+  --ckpt-fuse Pretrain\clrfnet_fusion.pth `
+  --output outputs\test
 ```
 
 Registered and fused images are written to `outputs/test`.
