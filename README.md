@@ -112,3 +112,21 @@ python Train\train_reg_co_fusion_sa.py `
 
 Training writes model-only checkpoints to `outputs/train`; optimizer states are
 not saved.
+
+## Citation
+
+If CL-RFNet is useful in your research, please cite:
+
+```bibtex
+@ARTICLE{11653374,
+  author={Liu, Xuheng and Nie, Rencan and Cao, Jinde and Xie, Guangxu and Zhong, Yi},
+  journal={IEEE Transactions on Circuits and Systems for Video Technology},
+  title={CL-RFNet: A Contrastive Closed-Loop Framework for Multimodal Image Registration and Fusion via High-Frequency Prompting},
+  year={2026},
+  volume={36},
+  number={12},
+  pages={18965-18979},
+  keywords={Fuses;Image registration;Image fusion;High frequency;Computers;Conferences;Optimization;Educational institutions;Joints;Modeling;Image registration and fusion;contrastive learning;prompt engineering;joint training},
+  doi={10.1109/TCSVT.2026.3723110}
+}
+```
